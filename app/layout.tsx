@@ -13,9 +13,20 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
   ],
-  }
+}
 
 export const metadata: Metadata = {
+  icons: {
+    icon: [
+      { url: '/icon', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/apple-icon', type: 'image/png' },
+    ],
+    other: [
+      { rel: "mask-icon", url: "/safari-pinned-tab.svg", color: "#0b0b0b" },
+    ],
+  },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: {
     default: "Music Playlist Downloader",
@@ -73,11 +84,7 @@ export const metadata: Metadata = {
     description: "Download songs from YouTube and SoundCloud playlists as MP3",
     images: ["/twitter-image"],
   },
-  icons: {
-    // Next.js will auto-link PNG icons from app/icon.tsx (multiple sizes) and keep favicon.ico
-    icon: [{ url: "/favicon.ico" }],
-  },
-  };
+};
 
 export default function RootLayout({
   children,

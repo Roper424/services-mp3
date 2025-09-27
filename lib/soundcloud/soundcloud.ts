@@ -343,7 +343,7 @@ export async function downloadTrackWithProgress(track: SoundcloudTrack, onProgre
       }
     }
     // Gộp chunk và tạo file mp3 với tên là title của bài hát
-    const blob = new Blob(chunks, { type: "audio/mpeg" });
+    const blob = new Blob(chunks as any, { type: "audio/mpeg" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     // Sanitize filename và chỉ dùng title

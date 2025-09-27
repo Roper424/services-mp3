@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Search, X, Link, Music, AlertCircle, Play } from "lucide-react"
 import { isPlaylistUrl, isVideoUrl } from "@/lib/youtube/url-utils"
+import HeaderHint from "@/components/header-hint"
 
 interface PlaylistDownloaderYouTubeProps {
     setDisableTabs?: (v: boolean) => void
@@ -153,14 +154,11 @@ export default function PlaylistDownloaderYouTube({ setDisableTabs }: PlaylistDo
 
     return (
         <div className="container mx-auto py-8 px-4">
-            <h1 className="text-2xl font-bold mb-6">YouTube Downloader</h1>
-
-            {/* Information Notice */}
-            <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-md">
-                <p className="text-sm text-blue-700">
-                    ⭐ <strong>Smart Input:</strong> Enter a YouTube playlist URL or individual video URL to download
-                </p>
-            </div>
+            <HeaderHint
+                title="YouTube Downloader"
+                description="Enter a YouTube playlist URL or individual video URL to download"
+                variant={"youtube"}
+            />
 
             {/* URL Input */}
             <div className="mb-6">
@@ -190,8 +188,8 @@ export default function PlaylistDownloaderYouTube({ setDisableTabs }: PlaylistDo
                             onChange={(e) => setInputValue(e.target.value)}
                             onKeyPress={(e) => e.key === 'Enter' && handleSubmit()}
                             className={`pr-10 ${isYouTubePlaylistUrl(inputValue) ? 'border-red-300 bg-red-50' :
-                                    isYouTubeVideoUrl(inputValue) ? 'border-blue-300 bg-blue-50' :
-                                        'border-gray-300'
+                                isYouTubeVideoUrl(inputValue) ? 'border-blue-300 bg-blue-50' :
+                                    'border-gray-300'
                                 }`}
                             disabled={isLoading}
                         />
